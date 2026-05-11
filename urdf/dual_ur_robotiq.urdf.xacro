@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="dual_ur_robotiq">
+
+  <xacro:property name="PI" value="3.1415926535897931"/>
+  <xacro:arg name="package_name" default="ur3e_kinematic"/>
+
+  <link name="world"/>
+
+  <link name="stand">
+    <inertial>
+        <mass value="1000" />
+        <origin xyz="0 0 0" rpy="0 0 3.1416"/>
+        <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.1416"/>
+      <geometry>
+        <mesh filename="package://$(arg package_name)/meshes/dual_arm_mount.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="DarkGrey">
+        <color rgba="0.3 0.3 0.3 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 3.1416"/>
+      <geometry>
+        <mesh filename="package://$(arg package_name)/meshes/dual_arm_mount.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="stand">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <joint name="fixed" type="fixed">
+    <parent link="world"/>
+    <child link="stand"/>
+  </joint>
+
+  <xacro:include filename="$(find ur_description)/urdf/ur3e.xacro" />
+
+  <joint name="right_arm_joint" type="fixed">
+    <parent link="stand" />
+    <child link = "base_link" />
+    <origin xyz="0 -0.23412 0.50271" rpy="-3.1416 0.610865 1.5708" />
+  </joint>
+
+</robot>
