@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<launch>
+    <param name="robot_description" command="$(find xacro)/xacro --inorder $(find ur3e_kinematic)/urdf/dual_ur_robotiq.urdf.xacro" />
+    <!-- <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" /> -->
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+    <node name="rviz_ur" pkg="rviz" type="rviz" args="-d $(find ur3e_kinematic)/rviz/rviz_config.rviz" />
+    <node name="sim_ur3e_exo_control" pkg="ur3e_kinematic" type="sim_exo_suit_control.py" output="screen"/>
+
+    <include file="$(find teleop_exo_suit)/launch/tf_publisher.launch">
+        <arg name="is_rviz" value="false" />
+    </include>
+    <rosparam command="load" file="$(find teleop_exo_suit)/config/exo_suit.yaml" />
+    <node name="bringup_exo" pkg="teleop_exo_suit" type="read_amt21"/>
+    <node name="motion_tracker" pkg="teleop_exo_suit" type="motion_tracking_7dof.py" output='screen'/>
+    
+    <node pkg="tf" type="static_transform_publisher" name="map_to_world_tf" args="0 0 -0.5 1.5708 0 0 map world 100" />
+
+</launch>
